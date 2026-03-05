@@ -1,0 +1,49 @@
+﻿@model List<Cubo>
+
+<h1>Menu de cubos</h1>
+
+<p>
+    <a asp-controller="Cubos" asp-action="Create">Crear cubo</a>
+</p>
+
+<p>
+    <a asp-controller="Cubos" asp-action="CubosFavoritos">Cubos favoritos</a>
+</p>
+
+@if(Model != null)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id Cubo</th>
+                <th>Nombre</th>
+                <th>Modelo</th>
+                <th>Marca</th>
+                <th>Imagen</th>
+                <th>precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Cubo cubo in Model)
+            {
+                <tr>
+                    <td>@cubo.IdCubo</td>
+                    <td>@cubo.Nombre</td>
+                    <td>@cubo.Modelo</td>
+                    <td>@cubo.Marca</td>
+                    <td>
+                        <img src="~/images/@cubo.Imagen" style="width: 50px; height: 50px"/>
+                    </td>
+                    <td>@cubo.Precio</td>
+                    <td>
+                        <a asp-controller="Cubos" asp-action="Details" asp-route-idcubo="@cubo.IdCubo" class="btn btn-info">Detalles</a>
+                        <a asp-controller="Cubos" asp-action="Edit" asp-route-idcubo="@cubo.IdCubo" class="btn btn-warning">Edit</a>
+                        <a asp-controller="Cubos" asp-action="Index" asp-route-idcubo="@cubo.IdCubo">Agregar al carrito</a>
+                        <a asp-controller="Cubos" asp-action="Index" asp-route-idfavorito="@cubo.IdCubo">Hacer favorito</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

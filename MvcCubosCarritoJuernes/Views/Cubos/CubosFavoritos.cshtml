@@ -1,0 +1,30 @@
+﻿@{
+    List<Cubo> cubosFavoritos = memoryCache.Get<List<Cubo>>("FAVORITOS");
+}
+
+<h1>CUBOS FAVORITOS</h1>
+
+<p>
+    <a asp-controller="Cubos" asp-action="Index">Volver a cubos</a>
+</p>
+
+@if(cubosFavoritos == null)
+{
+    <h1 style="color:red">NO HAY CUBOS FAVORITOS</h1>
+} else
+{
+    @foreach(Cubo cubo in cubosFavoritos)
+    {
+        <img src="~/images/@cubo.Imagen" style="width: 60px; height: 60px" />
+        <ul class="list-group">
+            <li class="list-group-item">@cubo.IdCubo</li>
+            <li class="list-group-item">@cubo.Nombre</li>
+            <li class="list-group-item">@cubo.Modelo</li>
+            <li class="list-group-item">@cubo.Marca</li>
+            <li class="list-group-item">@cubo.Precio</li>
+            <li class="list-group-item">
+                <a asp-controller="Cubos" asp-action="CubosFavoritos" asp-route-ideliminar="@cubo.IdCubo">Quitar de favoritos</a>
+            </li>
+        </ul>
+    }
+}
